@@ -51,7 +51,7 @@ func runInteractiveTUI(store: ConfigStore) {
     var origTerm = termios()
     tcgetattr(STDIN_FILENO, &origTerm)
     var raw = origTerm
-    raw.c_lflag &= ~UInt(ECHO | ICANON)
+    raw.c_lflag &= ~tcflag_t(ECHO | ICANON)
     tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw)
 
     defer {
