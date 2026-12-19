@@ -74,7 +74,7 @@ public struct Renderer {
 
     public func renderCgroupTree(_ root: CgroupNode, filter: String = "", selectedIndex: Int? = nil) -> [String] {
         var lines: [String] = []
-        let header = String(format: "  %-32s %-18s %-10s %-10s %s", ("CGROUP" as NSString).utf8String!, ("MEMORY" as NSString).utf8String!, ("CPU" as NSString).utf8String!, ("PIDS" as NSString).utf8String!, ("CONTROLLERS" as NSString).utf8String!)
+        let header = "  " + padRight("CGROUP", 32) + " " + padRight("MEMORY", 18) + " " + padRight("CPU", 10) + " " + padRight("PIDS", 10) + " CONTROLLERS"
         lines.append(fg(theme.mutedCode, header, bold: true))
         lines.append(fg(theme.mutedCode, "  " + String(repeating: "─", count: 78)))
 
@@ -197,10 +197,11 @@ public struct Renderer {
         var lines: [String] = []
         lines.append(renderHeader(title: fg(theme.accentCode, "CAGEVIEW BENCHMARKS", bold: true), subtitle: "zero-dependency Swift core"))
         lines.append("")
-        lines.append(fg(theme.mutedCode, String(format: "  %-24s %10s %12s %12s %14s", ("BENCHMARK" as NSString).utf8String!, ("ITERS" as NSString).utf8String!, ("TOTAL (ms)" as NSString).utf8String!, ("AVG (ms)" as NSString).utf8String!, ("OPS/SEC" as NSString).utf8String!), bold: true))
+        let benchHeader = "  " + padRight("BENCHMARK", 24) + " " + padLeft("ITERS", 10) + " " + padLeft("TOTAL (ms)", 12) + " " + padLeft("AVG (ms)", 12) + " " + padLeft("OPS/SEC", 14)
+        lines.append(fg(theme.mutedCode, benchHeader, bold: true))
         lines.append(fg(theme.mutedCode, "  " + String(repeating: "─", count: 76)))
         for r in results {
-            lines.append(String(format: "  %-24s %10d %12.2f %12.4f %14.0f", (r.name as NSString).utf8String!, r.iterations, r.totalMs, r.avgMs, r.opsPerSec))
+            lines.append("  " + padRight(r.name, 24) + " " + String(format: "%10d %12.2f %12.4f %14.0f", r.iterations, r.totalMs, r.avgMs, r.opsPerSec))
         }
         return lines.joined(separator: "\n")
     }
@@ -235,5 +236,15 @@ public struct Renderer {
         let visibleLen = stripANSI(s).count
         if visibleLen >= width { return s }
         return s + String(repeating: " ", count: width - visibleLen)
+    }
+
+    private func padRight(_ s: String, _ width: Int) -> String {
+        if s.count >= width { return s }
+        return s + String(repeating: " ", count: width - s.count)
+    }
+
+    private func padLeft(_ s: String, _ width: Int) -> String {
+        if s.count >= width { return s }
+        return String(repeating: " ", count: width - s.count) + s
     }
 }
