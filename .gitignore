@@ -1,0 +1,30 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+Package.resolved
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+
+# Compiled binaries & artifacts
+/cageview
+*.o
+*.dylib
+*.so
+*.a
+dist/
+build/
+
+# macOS
+.DS_Store
+._*
+*.swp
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Local runtime state
+.cageview-tmp/
+*.tmp

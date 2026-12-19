@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Swift version
+        run: swift --version
+      - name: Build (debug)
+        run: swift build
+      - name: Run tests
+        run: swift test
+      - name: Build (release)
+        run: swift build -c release
+      - name: Smoke test demo & bench
+        run: |
+          .build/release/cageview demo
+          .build/release/cageview bench
